@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Sucesso</title>
+<style>
+  body {
+    margin: 0;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  #rosa {
+    width: 300px;
+    height: auto;
+    cursor: pointer;
+    transition: opacity 0.5s;
+    position: absolute;
+    z-index: 2;
+    opacity: 0;
+  }
+
+  #poema {
+    position: absolute;
+    width: 50%;
+    height: auto;
+    display: none;
+    top: 42%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    opacity: 0;
+    transition: opacity 0.8s;
+  }
+
+  .bottom-bar {
+    position: fixed;
+    bottom: 10px;
+    width: 100%;
+    display: none;
+    text-align: center;
+    z-index: 4;
+    transition: opacity 0.8s;
+    opacity: 0;
+    font-family:"Special Elite";
+  }
+
+  .bottom-bar input {
+    width: 60%;
+    padding: 12px;
+    font-size: 18px;
+    border-radius: 6px;
+    border: 2px solid #fff;
+    outline: none;
+    background: rgba(0,0,0,0.5);
+    color: #fff;
+    font-family:"Special Elite";
+  }
+
+  .bottom-bar button {
+    padding: 10px 25px;
+    margin: 10px;
+    font-size: 18px;
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    backdrop-filter: blur(3px);
+    font-family:"Special Elite";
+  }
+</style>
+</head>
+<body>
+
+  <!-- TRILHA SONORA -->
+  <audio id="music" src="celeste.aac" preload="auto" loop></audio>
+
+  <img src="rosa.jpg" id="rosa">
+
+  <img src="poema.jpg" id="poema">
+
+  <div class="bottom-bar" id="bottomBar">
+    <input type="text" id="senha" placeholder="Digite a senha..."><br>
+    <button onclick="verificar()">Ok</button>
+    <button onclick="fechar()">Cancelar</button>
+  </div>
+
+<script>
+  window.onload = () => {
+    document.getElementById("rosa").style.opacity = "1";
+
+    const audio = document.getElementById("music");
+    audio.volume = 0.4;
+
+    audio.play().catch(() => {
+        document.body.addEventListener("click", () => audio.play(), { once: true });
+    });
+  };
+
+  const rosa = document.getElementById("rosa");
+  const poema = document.getElementById("poema");
+  const bottomBar = document.getElementById("bottomBar");
+
+rosa.addEventListener("click", () => {
+    poema.style.display = "block";    
+    bottomBar.style.display = "block";
+
+    setTimeout(() => {
+        poema.style.opacity = "0.8";
+        bottomBar.style.opacity = "1";
+    }, 50);
+
+    rosa.style.opacity = "1";
+});
+
+function fechar() {
+    poema.style.opacity = "0";
+    bottomBar.style.opacity = "0";
+    rosa.style.opacity = "1";
+
+    setTimeout(() => {
+        poema.style.display = "none";
+        bottomBar.style.display = "none";
+    }, 500);
+}
+  function verificar() {
+    const senhaDigitada = document.getElementById("senha").value.trim();
+    const senhaCorreta = "miflory"; // coloque sua senha aqui
+
+    if (senhaDigitada === senhaCorreta) {
+        window.location.href = "cadeado.html";
+    } else {
+        document.getElementById("senha").value = "";
+        document.getElementById("senha").placeholder = "Senha incorreta";
+    }
+  }
+</script>
+
+</body>
+</html>
+
+

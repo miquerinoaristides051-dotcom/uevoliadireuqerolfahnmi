@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Enigma</title>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  font-family: "Courier Prime", sans-serif;
+}
+.container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+}
+img {
+  max-height: 80%;
+  margin-top: 20px;
+}
+.faixa {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.img-faixa {
+  width: 500px;
+  display: block;
+}
+.conteudo-faixa {
+  position: absolute;
+  bottom: 135px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+input {
+  font-family: "Courier Prime", sans-serif;
+  font-size: 22px;
+  color: #000;
+  border: none;
+  outline: none;
+  background: none;
+  width: 140px;
+  text-align: center;
+}
+input::placeholder {
+  color: #000;
+  opacity: 0.6;
+}
+button {
+  padding: 0;
+  color: #000;
+  outline: none;
+  background: none;
+  font-size: 22px;
+  border: none;
+  cursor: pointer;
+  font-family: "Courier Prime", sans-serif;
+}
+button:hover {
+  opacity: 0.7;
+}
+.aviso {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  width: 180px;
+  opacity: 0;
+  animation: fadeAviso 11s ease forwards;
+}
+@keyframes fadeAviso {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <img src="aviso.jpg" class="aviso">
+  <img src="spiral2.jpeg">
+  <div class="faixa">
+    <img src="faixa.jpg" class="img-faixa">
+  </div>
+  <div class="conteudo-faixa">
+    <input type="text" id="pwd" placeholder="Senha">
+    <button onclick="check()">OK</button>
+  </div>
+</div>
+
+<script>
+function check() {
+  const p = document.getElementById("pwd").value;
+
+  if (p === "moncher") {
+
+    // ELEMENTOS QUE DEVEM SUMIR
+    const spiral = document.querySelector('img[src="spiral2.jpeg"]');
+    const aviso = document.querySelector(".aviso");
+    const faixa = document.querySelector(".img-faixa");
+    const barra = document.querySelector(".conteudo-faixa");
+
+    // FADE-OUT suave
+    [spiral, aviso, faixa, barra].forEach(el => {
+      el.style.transition = "opacity 1.3s ease";
+      el.style.opacity = "0";
+    });
+
+    // ESPERAR ANIMAÇÃO → trocar página
+    setTimeout(() => {
+      window.location.href = "cryptex.html";
+    }, 1400);
+
+  } else {
+    alert("senha errada");
+  }
+}
+
+</script>
+
+</body>
+</html>

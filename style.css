@@ -1,0 +1,113 @@
+/* Mantive a estética que você aprovou */
+*{box-sizing:border-box}
+:root{--ring-w:65px;--ring-h:240px;--slot-h:40px}
+body{
+background: #000;
+position: relative;
+overflow: hidden;
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+font-family:"Courier Prime";
+user-select:none;
+}
+.bg-overlay{
+position: absolute;
+width: 500px;
+opacity: 1;
+top: 60%;
+left: 50%;
+transform: translate(-50%,-50%);
+pointer-events: none
+z-index: 1;
+transition: opacity 1s ease;
+}
+.cryptex-wrap{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:18px;
+  position:relative;
+  transition: opacity 1s ease;
+}
+.cryptex-container{
+  display:flex;
+  gap:60px;
+  padding:6px;
+  position:relative;
+  width:900px;
+  height:620px;
+}
+.ring{
+    width:var(--ring-w);
+    height:var(--ring-h);
+    position:absolute;
+    top:-20px;
+    border-radius:3px;
+    background:linear-gradient(#d2d2d2,#7e7e7e);
+    box-shadow:0 0 25px rgba(0,0,0,0.6), inset 0 0 15px rgba(0,0,0,0.4);
+    overflow:hidden;
+
+    transform:
+        perspective(900px)
+        rotateX(14deg)
+        scaleY(1.22);
+    transform-origin:center;
+}
+.ring:nth-child(1){ left:150px; }
+.ring:nth-child(2){ left:250px; }
+.ring:nth-child(3){ left:350px; }
+.ring:nth-child(4){ left:450px; }
+.ring:nth-child(5){ left:550px; }
+.ring:nth-child(6){ left:650px; }
+
+.inner{
+  position:absolute;
+  left:0;top:0;width:100%;
+  will-change:transform
+}
+.letter{
+  height:var(--slot-h);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:26px;
+  border-bottom:1px solid rgba(0,0,0,0.25);
+  color:#000;
+  font-weight:normal;
+}
+.ring::before{
+  content:'';
+  position:absolute;
+  left:0;right:0;
+  height:var(--slot-h);
+  top:calc(50% - var(--slot-h)/2);
+  border-top:2px solid rgba(255,255,255,0.18);
+  border-bottom:2px solid rgba(255,255,255,0.12);
+  pointer-events:none;
+}
+
+.letter.focus{
+  font-weight:bold;
+  color:#fff;
+  text-shadow:0 0 6px #000;
+}
+.verify-btn{
+  padding:10px 24px;
+  font-size:18px;
+  background: linear-gradient(#d2d2d2,#7e7e7e);
+  border:none;
+  border-radius:4px;
+  cursor:pointer;
+  box-shadow:0 0 12px rgba(0,0,0,0.4);
+  position:absolute;
+  top: 500px;
+  z-index: 10;
+  font-family:"Courier Prime";
+
+}
+.fade-out {
+    opacity: 0;
+}
+
